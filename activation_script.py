@@ -32,7 +32,6 @@ class URLFinder(PathEntryFinder):
         self.packages = set(packages or ())
 
     def find_spec(self, fullname, target=None):
-        # Для подмодулей (например weatherpkg.client) берем последнюю часть имени
         name = fullname.rpartition(".")[2]
 
         if name in self.packages:

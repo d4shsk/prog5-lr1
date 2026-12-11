@@ -1,5 +1,5 @@
 import sys
-import activation_script  # noqa: F401 - регистрирует url_hook в sys.path_hooks
+import activation_script
 
 
 def main():
@@ -7,14 +7,14 @@ def main():
 
     print("1. Пробуем импорт до добавления URL в sys.path:")
     try:
-        import myremotemodule  # noqa: F401
+        import myremotemodule
     except ModuleNotFoundError as err:
         print(f"Ожидаемая ошибка: {err}\n")
 
     print("2. Проверяем обработку недоступного хоста:")
     sys.path.append("http://127.0.0.1:9999")
     try:
-        import nonexistent_mod  # noqa: F401
+        import nonexistent_mod
     except ModuleNotFoundError as err:
         print(f"Импорт не упал с необработанным исключением: {err}\n")
 

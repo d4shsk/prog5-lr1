@@ -16,7 +16,6 @@ def get_weather(city, api_key, units="metric", lang="ru"):
 
 
 def get_demo_weather(city="Санкт-Петербург"):
-    # Тестовые данные, чтобы можно было проверить пакет без API-ключа
     return {
         "name": city,
         "main": {

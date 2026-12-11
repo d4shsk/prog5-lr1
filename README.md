@@ -4,14 +4,12 @@
 
 ## Что сделано
 
-В работе реализован механизм удаленного импорта модулей и пакетов Python по HTTP/HTTPS через `sys.path_hooks`.
-
-Что вошло в реализацию:
-- базовая схема из `URLFinder`, `URLLoader` и `url_hook`;
-- переход с `urllib.request.urlopen` на библиотеку `requests`;
-- обработка ошибок сети (`requests.RequestException`), если сервер недоступен или вернул ошибку, хук выводит сообщение и кидает `ImportError`, чтобы не ломать обычный импорт;
-- загрузка полноценных пакетов с подмодулями (`is_package=True` в `spec_from_loader` и заполнение `spec.submodule_search_locations`), а не только отдельных `.py` файлов;
-- добавлен свой небольшой пакет `weatherpkg` (работа с данными погоды OpenWeather + тестовые данные для проверки без ключа) и проверен его удаленный импорт вместе с относительными импортами внутри `__init__.py`.
+Сделал удаленный импорт модулей и пакетов Python по HTTP/HTTPS через `sys.path_hooks`:
+- базовая схема с `URLFinder`, `URLLoader` и `url_hook`
+- переписал загрузку с `urllib.request.urlopen` на `requests`
+- добавил обработку ошибок сети (`requests.RequestException`), если хост недоступен, выводится сообщение и кидается `ImportError`
+- сделал загрузку пакетов с подмодулями через `spec_from_loader(..., is_package=True)` и `spec.submodule_search_locations`
+- добавил свой пакет `weatherpkg` и проверил его удаленный импорт вместе с относительными импортами внутри `__init__.py`
 
 ## Структура проекта
 
